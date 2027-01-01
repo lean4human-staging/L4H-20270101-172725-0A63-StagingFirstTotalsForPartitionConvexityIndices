@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human-staging/L4H-20270101-172725-0A63-StagingFirstTotalsForPartitionConvexityIndices",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "27e33ac49029686fa81b23c75941f7ae6ac7a62836b0685a347f37b06a4b2ddc",
+      "source": {
+        "revision": "884621dac4ae62f94d1ddc54c6e0ac5779188b22",
+        "path": "README.md",
+        "sha256": "cdb1709e8c816f2f258f801b82c2b1115ad2606be32d2ca932ee4616cc0d162b",
+        "authors": [
+          "Vladimir A. Shlyk"
+        ],
+        "locator": "Section 4, page 15, paragraph on the first total for each convexity index.",
+        "prior_credit": "Shlyk asked for the first totals and reported the first four values. His Theorem 2 and Proposition 1 restrict the possible supports. The subsequent correction note supplies the bounded integer rule and a reproducible argument for the sixth total. No priority is claimed."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every integer $k\\ge 2$, test the positive totals $n\\le 3k(6k^2+1)^{2k}$ in increasing order. For each partition $x$ of $n$ and each $1\\le r\\le k$, record $r$ if there are $r$ distinct other partitions $y_j$ of $n$ and positive integers $b_j$ with\n\n$$\nD=\\sum_j b_j\\le r!n^r,\\qquad D x=\\sum_j b_j y_j.\n$$\n\nLet $m(k)$ be the first tested total having some partition whose least recorded length is $k$. Prove that $m(6)=168$ and that for each $k\\ge 2$ the rule yields a positive total with a partition of convexity index exactly $k$, while no smaller positive total admits such a partition.",
+          "title": "Staging test of the first integer partition total for each convexity index",
+          "value": "Verify an explicit finite search for every index, the first occurrence in each case, and the exact sixth value."
+        },
+        "zh": {
+          "statement": "对每个整数 $k\\ge 2$，依次测试不超过 $3k(6k^2+1)^{2k}$ 的正整数总数 $n$。对 $n$ 的每个分拆 $x$ 和每个 $1\\le r\\le k$，若有 $r$ 个两两不同且都不同于 $x$ 的同总数分拆 $y_j$ 和正整数 $b_j$ 满足下式，就记下 $r$。\n\n$$\nD=\\sum_j b_j\\le r!n^r,\\qquad D x=\\sum_j b_j y_j.\n$$\n\n记 $m(k)$ 为首个使某个分拆已记长度的最小值为 $k$ 的总数。证明 $m(6)=168$，且对每个 $k\\ge 2$，这条规则给出的正整数总数存在凸性指标恰为 $k$ 的分拆，而任意更小的正整数总数都没有这样的分拆。",
+          "title": "预发布测试用题｜整数分拆的每个凸性指标首次出现的总数",
+          "value": "核验各个指标的具体有限搜索、最小性与第六项的准确数值。"
+        }
+      }
+    }
+  }
 }
