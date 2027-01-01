@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A partition of $n$ is a nonnegative integer multiplicity vector $x$ satisfying $\\sum_{s=1}^n s x_s=n$. A representation of length $r$ uses pairwise distinct partitions $y_j$ of the same total, all different from $x$, and positive real coefficients $\\lambda_j$ with $\\sum_j\\lambda_j=1$ and $x=\\sum_j\\lambda_j y_j$. The convexity index is the minimum length of such a representation, when one exists.",
+      "id": "convex-index",
+      "lean_fragment": "let isPartition := fun (n : ℕ) (x : Fin n → ℕ) =>\n    Finset.univ.sum (fun s : Fin n => (s.val + 1) * x s) = n\n  let represents := fun (n r : ℕ) (x : Fin n → ℕ)\n      (y : Fin r → Fin n → ℕ) (weights : Fin r → ℝ) =>\n    Function.Injective y ∧\n    (∀ j, y j ≠ x) ∧\n    (∀ j, isPartition n (y j)) ∧\n    (∀ j, 0 < weights j) ∧\n    Finset.univ.sum weights = 1 ∧\n    (∀ s, (x s : ℝ) = Finset.univ.sum (fun j : Fin r => weights j * (y j s : ℝ)))\n  let occurs := fun (k n : ℕ) =>\n    0 < n ∧\n    ∃ x : Fin n → ℕ,\n      isPartition n x ∧\n      (∃ (y : Fin k → Fin n → ℕ) (weights : Fin k → ℝ), represents n k x y weights) ∧\n      ∀ (r : ℕ) (y : Fin r → Fin n → ℕ) (weights : Fin r → ℝ),\n        represents n r x y weights → k ≤ r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $k\\ge 2$, test the positive totals $n\\le 3k(6k^2+1)^{2k}$ in increasing order. For each partition $x$ of $n$ and each $1\\le r\\le k$, record $r$ if there are $r$ distinct other partitions $y_j$ of $n$ and positive integers $b_j$ with\n\n$$\nD=\\sum_j b_j\\le r!n^r,\\qquad D x=\\sum_j b_j y_j.\n$$",
+      "id": "finite-rule",
+      "lean_fragment": "let boundedCombination := fun (n r : ℕ) (x : Fin n → ℕ) =>\n    ∃ (y : Fin r → Fin n → ℕ) (b : Fin r → ℕ),\n      Function.Injective y ∧ (∀ j, y j ≠ x ∧ isPartition n (y j)) ∧\n      (∀ j, 0 < b j) ∧\n      let den := Finset.univ.sum b\n      0 < den ∧ den ≤ Nat.factorial r * n ^ r ∧\n        ∀ s, den * x s = Finset.univ.sum (fun j : Fin r => b j * y j s)\n  let initialTotal := fun (k : ℕ) =>\n    sInf { n : ℕ | 0 < n ∧ n ≤ (3 * k) * (6 * k ^ 2 + 1) ^ (2 * k) ∧\n      ∃ x : Fin n → ℕ, isPartition n x ∧ boundedCombination n k x ∧\n        ∀ r : ℕ, 0 < r → r < k → ¬ boundedCombination n r x }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $m(k)$ be the first tested total having some partition whose least recorded length is $k$. Prove that $m(6)=168$ and that for each $k\\ge 2$ the rule yields a positive total with a partition of convexity index exactly $k$, while no smaller positive total admits such a partition.",
+      "id": "first-totals",
+      "lean_fragment": "initialTotal 6 = 168 ∧\n    ∀ k : ℕ, 2 ≤ k →\n      occurs k (initialTotal k) ∧ ∀ n : ℕ, n < initialTotal k → ¬ occurs k n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-884621dac4ae62f94d1ddc54c6e0ac5779188b22",
+  "reading": {
+    "en": {
+      "contribution": "The target supplies a bounded integer search, the value one hundred sixty-eight at index six, and the comparison with all shorter real representations and smaller totals.",
+      "credit": "Vladimir A. Shlyk posed the question and gave the initial support bounds. The finite rule and sixth-index computation appear in the later correction note.",
+      "motivation": "Shlyk reports the first four totals and asks when a partition first has any given convexity index. The paper explicitly singles out the sixth value.",
+      "statement": "For every integer $k\\ge 2$, test the positive totals $n\\le 3k(6k^2+1)^{2k}$ in increasing order. For each partition $x$ of $n$ and each $1\\le r\\le k$, record $r$ if there are $r$ distinct other partitions $y_j$ of $n$ and positive integers $b_j$ with\n\n$$\nD=\\sum_j b_j\\le r!n^r,\\qquad D x=\\sum_j b_j y_j.\n$$\n\nLet $m(k)$ be the first tested total having some partition whose least recorded length is $k$. Prove that $m(6)=168$ and that for each $k\\ge 2$ the rule yields a positive total with a partition of convexity index exactly $k$, while no smaller positive total admits such a partition.",
+      "title": "Staging test of the first integer partition total for each convexity index"
+    },
+    "zh": {
+      "contribution": "命题给出有界整数搜索和第六项一百六十八，并与全部更短的实系数表示和更小的总数比较。",
+      "credit": "Vladimir A. Shlyk 提出问题并给出初始支持约束。有限规则和第六项计算出自后续勘误说明。",
+      "motivation": "Shlyk 报告了前四个总数，并询问任意给定的凸性指标首次出现的总数，特别追问第六项。",
+      "statement": "对每个整数 $k\\ge 2$，依次测试不超过 $3k(6k^2+1)^{2k}$ 的正整数总数 $n$。对 $n$ 的每个分拆 $x$ 和每个 $1\\le r\\le k$，若有 $r$ 个两两不同且都不同于 $x$ 的同总数分拆 $y_j$ 和正整数 $b_j$ 满足下式，就记下 $r$。\n\n$$\nD=\\sum_j b_j\\le r!n^r,\\qquad D x=\\sum_j b_j y_j.\n$$\n\n记 $m(k)$ 为首个使某个分拆已记长度的最小值为 $k$ 的总数。证明 $m(6)=168$，且对每个 $k\\ge 2$，这条规则给出的正整数总数存在凸性指标恰为 $k$ 的分拆，而任意更小的正整数总数都没有这样的分拆。",
+      "title": "预发布测试用题｜整数分拆的每个凸性指标首次出现的总数"
+    }
+  },
+  "repository": "lean4human-staging/L4H-20270101-172725-0A63-StagingFirstTotalsForPartitionConvexityIndices",
+  "review_scope": {
+    "boundary_cases": "Empty representations cannot sum to one. A one-term record distinct from the proposed partition cannot represent it. Positive total in occurs rules out a spurious zero from an empty infimum.",
+    "correspondence": {
+      "conclusion": "The sixth output equals one hundred sixty-eight. The computed output is attained at each index and the same index is absent at every smaller positive total.",
+      "correspondence": "The search set checks positive total, upper bound, an integer record of length k and the absence of shorter positive integer records. The final assertion tests the result against the original real convexity definition and separately fixes the sixth value.",
+      "definitions": "A partition records nonnegative multiplicities of parts from one to the total. Real representations use positive weights summing to one and pairwise distinct other partitions of that total. A separate predicate records bounded integer combinations.",
+      "hypotheses": "The only index restriction is that it is an integer at least two. The source and the Lean target quantify all positive totals and all partition vectors of each relevant size.",
+      "reviewer": "site-review-9GmFv4CoCdfEFZerqFkdRnhLgJHVX9aSytQbmjDN5IA",
+      "scope": "The finite rule establishes a concrete total at each index. It gives no complexity guarantee or assertion about the distribution of later totals.",
+      "source_statement": "Section 4 of the preprint asks for the least positive total at every integer index from two onwards and specifically asks about index six. The manuscript adds an explicit finite rule and the exact sixth value."
+    },
+    "dependencies": "The registry pins Lean 4.35.0 and Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679. The target uses Fin, Finset.univ.sum, Function.Injective, Nat.factorial and natural infimum. No assertion about an external solver is assumed.",
+    "domains": "Fin n enumerates the n possible part sizes with an offset of one. Multiplicities and integer weights are natural numbers. Representation coefficients for the mathematical criterion remain real.",
+    "nonvacuity": "The base encoding in the correction note has exactly the all-ones vector and the k endpoints among the allowed supported partitions. Their average gives the first vector, and its k distinguished coordinates force use of every endpoint.",
+    "preparer": "site-publication-884621dac4ae62f94d1ddc54c6e0ac5779188b22",
+    "reviewer": "site-review-9GmFv4CoCdfEFZerqFkdRnhLgJHVX9aSytQbmjDN5IA",
+    "source_sha256": "cdb1709e8c816f2f258f801b82c2b1115ad2606be32d2ca932ee4616cc0d162b",
+    "target_digest": "27e33ac49029686fa81b23c75941f7ae6ac7a62836b0685a347f37b06a4b2ddc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vladimir A. Shlyk"
+    ],
+    "locator": "Section 4, page 15, paragraph on the first total for each convexity index.",
+    "path": "README.md",
+    "prior_credit": "Shlyk asked for the first totals and reported the first four values. His Theorem 2 and Proposition 1 restrict the possible supports. The subsequent correction note supplies the bounded integer rule and a reproducible argument for the sixth total. No priority is claimed.",
+    "revision": "884621dac4ae62f94d1ddc54c6e0ac5779188b22",
+    "sha256": "cdb1709e8c816f2f258f801b82c2b1115ad2606be32d2ca932ee4616cc0d162b"
+  },
+  "source_digest": "cdb1709e8c816f2f258f801b82c2b1115ad2606be32d2ca932ee4616cc0d162b",
+  "sources": {
+    "README.md": {
+      "sha256": "cdb1709e8c816f2f258f801b82c2b1115ad2606be32d2ca932ee4616cc0d162b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Adapted from Lean4Human 2A30 (Apache-2.0), revision 1e3b55aad32f12a702c80d96bdf3f588a3394807.\n-- This revision fixes a finite integer search and the exact sixth value.\ndef wishpool_target_prop : Prop :=\n  let isPartition := fun (n : ℕ) (x : Fin n → ℕ) =>\n    Finset.univ.sum (fun s : Fin n => (s.val + 1) * x s) = n\n  let represents := fun (n r : ℕ) (x : Fin n → ℕ)\n      (y : Fin r → Fin n → ℕ) (weights : Fin r → ℝ) =>\n    Function.Injective y ∧\n    (∀ j, y j ≠ x) ∧\n    (∀ j, isPartition n (y j)) ∧\n    (∀ j, 0 < weights j) ∧\n    Finset.univ.sum weights = 1 ∧\n    (∀ s, (x s : ℝ) = Finset.univ.sum (fun j : Fin r => weights j * (y j s : ℝ)))\n  let occurs := fun (k n : ℕ) =>\n    0 < n ∧\n    ∃ x : Fin n → ℕ,\n      isPartition n x ∧\n      (∃ (y : Fin k → Fin n → ℕ) (weights : Fin k → ℝ), represents n k x y weights) ∧\n      ∀ (r : ℕ) (y : Fin r → Fin n → ℕ) (weights : Fin r → ℝ),\n        represents n r x y weights → k ≤ r\n  let boundedCombination := fun (n r : ℕ) (x : Fin n → ℕ) =>\n    ∃ (y : Fin r → Fin n → ℕ) (b : Fin r → ℕ),\n      Function.Injective y ∧ (∀ j, y j ≠ x ∧ isPartition n (y j)) ∧\n      (∀ j, 0 < b j) ∧\n      let den := Finset.univ.sum b\n      0 < den ∧ den ≤ Nat.factorial r * n ^ r ∧\n        ∀ s, den * x s = Finset.univ.sum (fun j : Fin r => b j * y j s)\n  let initialTotal := fun (k : ℕ) =>\n    sInf { n : ℕ | 0 < n ∧ n ≤ (3 * k) * (6 * k ^ 2 + 1) ^ (2 * k) ∧\n      ∃ x : Fin n → ℕ, isPartition n x ∧ boundedCombination n k x ∧\n        ∀ r : ℕ, 0 < r → r < k → ¬ boundedCombination n r x }\n  initialTotal 6 = 168 ∧\n    ∀ k : ℕ, 2 ≤ k →\n      occurs k (initialTotal k) ∧ ∀ n : ℕ, n < initialTotal k → ¬ occurs k n\n",
+    "state": "preparing",
+    "target_digest": "27e33ac49029686fa81b23c75941f7ae6ac7a62836b0685a347f37b06a4b2ddc"
+  },
+  "target_id": "proposition"
+}

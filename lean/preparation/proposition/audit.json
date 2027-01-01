@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Length zero fails normalization and length one would force the excluded partition itself. A partition with no representation cannot satisfy the occurrence assertion.",
+      "clause": "convex-index",
+      "conclusion": "The conjunction of existence at the selected length and comparison against every representation is exactly the minimum length definition of convexity index.",
+      "definitions": "The part size is the underlying finite index plus one. A representation requires injectivity, exclusion of the target, the same total, positive real weights of sum one and equality at every coordinate.",
+      "dependencies": "Local isPartition and represents use finite sums, injective functions and real arithmetic. The proof does not rely on a precomputed convexity index.",
+      "hypotheses": "All multiplicities are natural numbers. There is no support cutoff in the target and the candidate partitions in a real representation may have any allowable support.",
+      "nonvacuity": "At total four the partition with two ones and one two is the midpoint of four ones and two twos, an instance at the lowest permitted index.",
+      "quantifiers": "At each positive total there is an existential partition and a length-k representation. The minimum test is universal over every possible length, choice of partitions and real weights.",
+      "scope_and_credit": "These are the original partition coordinates and convex representation conventions of Shlyk, including the distinction between nonvertices and vertices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Strict positivity of the denominator and each numerator prevents zero-weight padding. Repeated or identical partitions cannot serve as additional terms.",
+      "clause": "finite-rule",
+      "conclusion": "A partition is selected only when it has the length-k integer certificate and no such certificate of positive length less than k. The minimum over the tested totals is therefore a fixed expression.",
+      "definitions": "The denominator is the sum of the numerators and is bounded by r factorial times n to the r. The exact coordinate equalities use integer arithmetic after clearing the common denominator.",
+      "dependencies": "The finite rule uses Nat.factorial, powers and natural infimum together with the local partition test. The base construction in the later note proves the search interval is sufficient.",
+      "hypotheses": "All partitions satisfy the total equation, so each multiplicity is at most the total. The denominator bound controls every weight. No unbounded search over real vectors enters this rule.",
+      "nonvacuity": "A shortest real representation has independent columns because a linear relation has sum zero on a fixed positive total. A nonsingular minor gives the stated denominator bound by its determinant expansion.",
+      "quantifiers": "The search ranges over positive totals bounded by the displayed integer expression. At length r the witnesses are r other partitions and r positive integer numerators.",
+      "scope_and_credit": "The explicit bound and numerator search are subsequent reasoning. The original paper supplies the question and its support restrictions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial indices remain in scope and the sixth value is explicit. The informal comparison to one hundred sixty in the source is answered by giving the actual value.",
+      "clause": "first-totals",
+      "conclusion": "The value one hundred sixty-eight at index six and the attainment and minimality assertions for all indices exactly address both portions of the source request.",
+      "definitions": "initialTotal depends only on integer tests. occurs uses unrestricted real representations. This makes the verification of the proposed answer independent of its construction.",
+      "dependencies": "The written argument uses the support bound, a separation or shorter-combination check and an independently checked certificate stream. The formal proposition contains only the mathematical claims.",
+      "hypotheses": "Positive occurrence of the output is mandatory. An empty search set would have infimum zero and could not meet that condition.",
+      "nonvacuity": "Six explicitly weighted rows give the required representation. The five exceptional rows and the other two hundred twenty-nine alternatives force at least six terms. All smaller totals have separate exclusion evidence.",
+      "quantifiers": "The special equality is an outer conjunct. The other conjunct covers all natural k at least two and all totals strictly below the proposed value.",
+      "scope_and_credit": "The sixth value and computation are designated as a later written argument. There is no credit for a formal solution and no new conclusion is attributed to Shlyk.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2daed354f5aac989fd618c70673b797287fa99a2e8d64397e6b4b2cda65557f2",
+  "repository": "lean4human-staging/L4H-20270101-172725-0A63-StagingFirstTotalsForPartitionConvexityIndices",
+  "reviewer_operation": "site-review-9GmFv4CoCdfEFZerqFkdRnhLgJHVX9aSytQbmjDN5IA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses cover positive totals, exact indexing of multiplicities, real convex combinations, the bounded integer search, exclusion of every shorter length, attainment and exclusion of all smaller totals. The separate sixth equality answers the numerical part of the question. The argument and finite certificates are recorded independently of the source paper.",
+  "source_digest": "cdb1709e8c816f2f258f801b82c2b1115ad2606be32d2ca932ee4616cc0d162b",
+  "target_id": "proposition"
+}

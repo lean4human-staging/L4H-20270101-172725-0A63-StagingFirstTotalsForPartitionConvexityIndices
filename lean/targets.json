@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "27e33ac49029686fa81b23c75941f7ae6ac7a62836b0685a347f37b06a4b2ddc",
-      "source": {
-        "revision": "884621dac4ae62f94d1ddc54c6e0ac5779188b22",
-        "path": "README.md",
-        "sha256": "cdb1709e8c816f2f258f801b82c2b1115ad2606be32d2ca932ee4616cc0d162b",
-        "authors": [
-          "Vladimir A. Shlyk"
-        ],
-        "locator": "Section 4, page 15, paragraph on the first total for each convexity index.",
-        "prior_credit": "Shlyk asked for the first totals and reported the first four values. His Theorem 2 and Proposition 1 restrict the possible supports. The subsequent correction note supplies the bounded integer rule and a reproducible argument for the sixth total. No priority is claimed."
-      },
       "reading": {
         "en": {
           "statement": "For every integer $k\\ge 2$, test the positive totals $n\\le 3k(6k^2+1)^{2k}$ in increasing order. For each partition $x$ of $n$ and each $1\\le r\\le k$, record $r$ if there are $r$ distinct other partitions $y_j$ of $n$ and positive integers $b_j$ with\n\n$$\nD=\\sum_j b_j\\le r!n^r,\\qquad D x=\\sum_j b_j y_j.\n$$\n\nLet $m(k)$ be the first tested total having some partition whose least recorded length is $k$. Prove that $m(6)=168$ and that for each $k\\ge 2$ the rule yields a positive total with a partition of convexity index exactly $k$, while no smaller positive total admits such a partition.",
@@ -35,7 +23,43 @@
           "title": "预发布测试用题｜整数分拆的每个凸性指标首次出现的总数",
           "value": "核验各个指标的具体有限搜索、最小性与第六项的准确数值。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Empty representations cannot sum to one. A one-term record distinct from the proposed partition cannot represent it. Positive total in occurs rules out a spurious zero from an empty infimum.",
+        "correspondence": {
+          "conclusion": "The sixth output equals one hundred sixty-eight. The computed output is attained at each index and the same index is absent at every smaller positive total.",
+          "correspondence": "The search set checks positive total, upper bound, an integer record of length k and the absence of shorter positive integer records. The final assertion tests the result against the original real convexity definition and separately fixes the sixth value.",
+          "definitions": "A partition records nonnegative multiplicities of parts from one to the total. Real representations use positive weights summing to one and pairwise distinct other partitions of that total. A separate predicate records bounded integer combinations.",
+          "hypotheses": "The only index restriction is that it is an integer at least two. The source and the Lean target quantify all positive totals and all partition vectors of each relevant size.",
+          "reviewer": "site-review-9GmFv4CoCdfEFZerqFkdRnhLgJHVX9aSytQbmjDN5IA",
+          "scope": "The finite rule establishes a concrete total at each index. It gives no complexity guarantee or assertion about the distribution of later totals.",
+          "source_statement": "Section 4 of the preprint asks for the least positive total at every integer index from two onwards and specifically asks about index six. The manuscript adds an explicit finite rule and the exact sixth value."
+        },
+        "dependencies": "The registry pins Lean 4.35.0 and Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679. The target uses Fin, Finset.univ.sum, Function.Injective, Nat.factorial and natural infimum. No assertion about an external solver is assumed.",
+        "domains": "Fin n enumerates the n possible part sizes with an offset of one. Multiplicities and integer weights are natural numbers. Representation coefficients for the mathematical criterion remain real.",
+        "evidence": {
+          "audit_sha256": "2de0039374fc4fe71efd511990072744a66912ef3a641374406328cf5f6444ec",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2daed354f5aac989fd618c70673b797287fa99a2e8d64397e6b4b2cda65557f2"
+        },
+        "nonvacuity": "The base encoding in the correction note has exactly the all-ones vector and the k endpoints among the allowed supported partitions. Their average gives the first vector, and its k distinguished coordinates force use of every endpoint.",
+        "preparer": "site-publication-884621dac4ae62f94d1ddc54c6e0ac5779188b22",
+        "reviewer": "site-review-9GmFv4CoCdfEFZerqFkdRnhLgJHVX9aSytQbmjDN5IA",
+        "source_sha256": "cdb1709e8c816f2f258f801b82c2b1115ad2606be32d2ca932ee4616cc0d162b",
+        "target_digest": "27e33ac49029686fa81b23c75941f7ae6ac7a62836b0685a347f37b06a4b2ddc"
+      },
+      "source": {
+        "authors": [
+          "Vladimir A. Shlyk"
+        ],
+        "locator": "Section 4, page 15, paragraph on the first total for each convexity index.",
+        "path": "README.md",
+        "prior_credit": "Shlyk asked for the first totals and reported the first four values. His Theorem 2 and Proposition 1 restrict the possible supports. The subsequent correction note supplies the bounded integer rule and a reproducible argument for the sixth total. No priority is claimed.",
+        "revision": "884621dac4ae62f94d1ddc54c6e0ac5779188b22",
+        "sha256": "cdb1709e8c816f2f258f801b82c2b1115ad2606be32d2ca932ee4616cc0d162b"
+      },
+      "state": "ready",
+      "target_digest": "27e33ac49029686fa81b23c75941f7ae6ac7a62836b0685a347f37b06a4b2ddc"
     }
   }
 }
